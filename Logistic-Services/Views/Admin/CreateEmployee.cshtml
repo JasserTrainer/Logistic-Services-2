@@ -1,0 +1,58 @@
+﻿@model List<Service>;
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Create Employee";
+}
+
+<div class="register-container">
+    <div class="register-header">Creatye New Employee</div>
+    <div class="row">
+        <div class="col-12">
+            <form class="register-form" asp-action="CreateEmployee" method="post">
+                <div class="form-group">
+                    <label for="firstname">First Name</label>
+                    <input type="text" id="firstname" name="firstname" placeholder="John" aria-label="First Name"
+                           pattern="[A-Za-z]{2,30}" title="First name should only contain letters (2-30 characters)" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Last Name</label>
+                    <input type="text" id="lastname" name="lastname" placeholder="Doe" aria-label="Last Name"
+                           pattern="[A-Za-z]{2,30}" title="Last name should only contain letters (2-30 characters)" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.com" aria-label="Email Address"
+                           pattern="[a-z0-9._%+-]+@@[a-z0-9.-]+\.[a-z]{2,}$" title="Enter a valid email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="At least 8 characters" aria-label="Password"
+                           pattern=".{8,}" title="Password must be at least 8 characters long" required>
+                </div>
+                <div class="form-group">
+                    <label for="nationality">Nationality</label>
+                    <input type="text" id="nationality" name="nationality" placeholder="American" aria-label="Nationality"
+                           pattern="[A-Za-z ]{2,50}" title="Nationality should only contain letters and spaces (2-50 characters)" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" name="phone" placeholder="123456789" aria-label="Phone Number"
+                           pattern="\d{7,15}" title="Phone number should be 7 to 15 digits" required>
+                </div>
+                <div class="form-group">
+                    <label for="countrycode">Country Code</label>
+                    <input type="text" id="countrycode" name="countrycode" placeholder="+1" aria-label="Country Code"
+                           pattern="\+[0-9]{1,4}" title="Country code should start with + followed by 1 to 4 digits" required>
+                </div>
+                <select class="form-select" name="serivceName">
+                    <option selected>Open this Service list</option>
+                    @foreach (var item in Model)
+                    {
+                        <option value="@item.Name">@item.Name</option>
+                    }
+                </select>
+                <button type="submit" class="register-button">Register</button>
+            </form>
+        </div>
+    </div>
+</div>

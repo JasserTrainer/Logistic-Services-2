@@ -1,0 +1,75 @@
+﻿@using Logistic_Services.DTOs
+@model List<SystemUserDTO>
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Employee";
+}
+
+<div class="page-content page-container" id="page-content">
+    <div class="padding">
+        <div class="row container d-flex justify-content-center">
+            <h4 class="col-8">Employee Information</h4>
+            <a type="button" asp-action="CreateEmployee" class="col-4 btn btn-info" style="float:right">Create Employee</a>
+            
+        </div>
+        <div class="row container d-flex justify-content-center">
+            <div class="col-lg-12 grid-margin stretch-card">
+                <br />
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th>ServiceName</th>
+                                        <th>Email</th>
+                                        <th>JoinDate</th>
+                                        <th>Nationality</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.Count != 0 && Model != null)
+                                    {
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <th>@item.Id</th>
+                                                <th>
+                                                    <img src="@item.Image" width="50" height="50" />
+                                                </th>
+                                                <th>@item.Name</th>
+                                                <th>@item.ServiceName</th>
+                                                <th>@item.Email</th>
+                                                <th>@item.JoinDate</th>
+                                                <th>@item.Nationality</th>
+                                                <td colspan="2">
+                                                    <a asp-action="UpdateEmployee"
+                                                            asp-route-Id="@item.Id" type="button" class="btn btn-light">
+                                                        Edit
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="8">No Founded Data For Employee</td>
+                                        </tr>
+                                    }
+
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

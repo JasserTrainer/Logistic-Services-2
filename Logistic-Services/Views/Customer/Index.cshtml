@@ -1,0 +1,137 @@
+﻿@using Logistic_Services.DTOs
+@model Tuple<DashboardCounterDTO, List<UserTestimonailDTO>>;
+@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "Home";
+}
+<!-- Header Start -->
+<div class="jumbotron jumbotron-fluid mb-5">
+    <div class="container text-center py-5">
+        <h1 class="text-primary mb-4">Safe & Faster</h1>
+        <h1 class="text-white display-3 mb-5">Logistics Services</h1>
+        <div class="mx-auto" style="width: 100%; max-width: 600px;">
+            <div class="input-group">
+                <!--<input type="text" class="form-control border-light" style="padding: 30px;" placeholder="Tracking Id">
+
+                -->
+                <div class="input-group-append">
+                    <button class="btn btn-primary px-3">Order Any Service You Want To Repair</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- About Start -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 pb-4 pb-lg-0">
+                <img class="img-fluid w-100" src="~/assets/img/about.jpg" alt="">
+                <div class="bg-primary text-dark text-center p-4">
+                    <h3 class="m-0">5+ Years Experience</h3>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <h6 class="text-primary text-uppercase font-weight-bold">About Us</h6>
+                <h1 class="mb-4">Trusted & Faster Logistic Service Provider</h1>
+                <p class="mb-4">Dolores lorem lorem ipsum sit et ipsum. Sadip sea amet diam dolore sed et. Sit rebum labore sit sit ut vero no sit. Et elitr stet dolor sed sit et sed ipsum et kasd ut. Erat duo eos et erat sed diam duo</p>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- About End -->
+<!--  Quote Request Start -->
+<div class="container-fluid bg-secondary my-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 py-5 py-lg-0">
+                <h6 class="text-primary text-uppercase font-weight-bold">Get A Look</h6>
+                <h1 class="mb-4">Request A Free Quote</h1>
+                <p class="mb-4">Dolores lorem lorem ipsum sit et ipsum. Sadip sea amet diam dolore sed et. Sit rebum labore sit sit ut vero no sit. Et elitr stet dolor sed sit et sed ipsum et kasd ut. Erat duo eos et erat sed diam duo</p>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <h1 class="text-primary mb-2" data-toggle="counter-up">@Model.Item1.UserCount</h1>
+                        <h6 class="font-weight-bold mb-4">Happy Clients</h6>
+                    </div>
+                    <div class="col-sm-4">
+                        <h1 class="text-primary mb-2" data-toggle="counter-up">@Model.Item1.ProvidedServiceCount</h1>
+                        <h6 class="font-weight-bold mb-4">Provided Service</h6>
+                    </div>
+                    <div class="col-sm-4">
+                        <h1 class="text-primary mb-2" data-toggle="counter-up">@Model.Item1.OrderCompleted</h1>
+                        <h6 class="font-weight-bold mb-4">Complete Order</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="bg-primary py-5 px-4 px-sm-5">
+                    <form class="py-5">
+
+                        <div>
+                            <a class="btn btn-dark btn-block border-0 py-3" asp-action="Services">Get A Tour</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Quote Request Start -->
+<!-- Features Start -->
+<div class="container-fluid bg-secondary my-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5">
+                <img class="img-fluid w-100" src="~/assets/img/feature.jpg" alt="">
+            </div>
+            <div class="col-lg-7 py-5 py-lg-0">
+                <h6 class="text-primary text-uppercase font-weight-bold">Why Choose Us</h6>
+                <h1 class="mb-4">Faster, Safe and Trusted Logistics Services</h1>
+                <p class="mb-4">Dolores lorem lorem ipsum sit et ipsum. Sadip sea amet diam dolore sed et. Sit rebum labore sit sit ut vero no sit. Et elitr stet dolor sed sit et sed ipsum et kasd ut. Erat duo eos et erat sed diam duo</p>
+                <ul class="list-inline">
+                    <li><h6><i class="far fa-dot-circle text-primary mr-3"></i>Best In Industry</h6>
+                    <li><h6><i class="far fa-dot-circle text-primary mr-3"></i>Emergency Services</h6></li>
+                    <li><h6><i class="far fa-dot-circle text-primary mr-3"></i>24/7 Customer Support</h6></li>
+                </ul>
+                <a href="" class="btn btn-primary mt-3 py-2 px-4">Learn More</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Features End -->
+<!-- Testimonial Start -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="text-center pb-2">
+            <h6 class="text-primary text-uppercase font-weight-bold">Testimonial</h6>
+            <h1 class="mb-4">Our Clients Say</h1>
+        </div>
+        <div class="owl-carousel testimonial-carousel">
+            @foreach (var item in Model.Item2)
+            {
+                <div class="position-relative bg-secondary p-4">
+                    <i class="fa fa-3x fa-quote-right text-primary position-absolute" style="top: -6px; right: 0;"></i>
+                    <div class="d-flex align-items-center mb-3">
+                        @if (item.Image != "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg")
+                        {
+                            <img class="img-fluid rounded-circle" src="~/Uploads/@item.Image" style="width: 60px; height: 60px;" alt="">
+                        }
+                        else
+                        {
+                            <img class="img-fluid rounded-circle" src="~/Uploads/@item.Image" style="width: 60px; height: 60px;" alt="">
+                        }<div class="ml-3">
+                            <h6 class="font-weight-semi-bold m-0">@item.UserName</h6>
+                            <small>- @item.Title</small>
+                        </div>
+                    </div>
+                    <p class="m-0">@item.Comment</p>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+<!-- Testimonial End -->

@@ -1,0 +1,66 @@
+﻿@using Logistic_Services.DTOs
+@model ServiceDTO
+@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "Request Service";
+}
+<!-- Contact Start -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5 mb-5">
+                @if (@Model.Image == "https://img.pikbest.com/png-images/service-logo-design-template-vector-element_1756087.png!sw800")
+                {
+                    <img class="card-img-top" src="@Model.Image" alt="" width="150px">
+
+                }
+                else
+                {
+                    <img class="card-img-top" src="~/Uploads/@Model.Image" alt="" width="150px">
+                }
+                <div class="bg-secondary">
+
+                    <div class="bg-primary text-center p-4">
+                        <h3 class="m-0">@Model.Category</h3>
+                    </div>
+                    <div class="d-flex flex-column align-items-center py-4">
+                        <p>@Model.Name</p>
+                        <p>@Model.Description</p>
+                        <p>@Model.Price  Per  @Model.Unit</p>
+                        <p>@Model.Time</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <h6 class="text-primary text-uppercase font-weight-bold">Contact Us</h6>
+                <h1 class="mb-4">Reserve This Service</h1>
+                <div class="contact-form bg-secondary" style="padding: 30px;">
+                    <div id="success"></div>
+                    <form  asp-action="RegisterService" method="post">
+                        <input name="serviceId" hidden value="@Model.Id"/>
+                        <div class="control-group">
+                            <label>Unit Amount</label>
+                            <input type="number" name="unit" class="form-control border-0 p-4" id="subject" placeholder="Required Unit"
+                                   required="required" data-validation-required-message="Please enter a subject" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <label>Service Note</label>
+                            <textarea class="form-control border-0 py-3 px-4" rows="3" id="message" placeholder="Your Note"
+                                      required="required"
+                                      name="note"
+                                      data-validation-required-message="Please enter your message"></textarea>
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary py-3 px-4" type="submit">
+                                Save
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Contact End -->

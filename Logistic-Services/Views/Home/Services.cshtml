@@ -1,0 +1,57 @@
+﻿@using Logistic_Services.DTOs
+@model List<ServiceDTO>;
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Services";
+}
+<!-- Header Start -->
+<div class="jumbotron jumbotron-fluid mb-5">
+    <div class="container text-center py-5">
+        <h1 class="text-white display-3">Explore Our Services</h1>
+        <div class="d-inline-flex align-items-center text-white">
+            <p class="m-0"><a class="text-white" href="">Home</a></p>
+            <i class="fa fa-circle px-3"></i>
+            <p class="m-0">Services</p>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Pricing Plan Start -->
+<div class="container-fluid pt-5">
+    <div class="container">
+        <div class="text-center pb-2">
+            <h6 class="text-primary text-uppercase font-weight-bold">Services</h6>
+            <h1 class="mb-4">Affordable Awsome  Packages</h1>
+        </div>
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-5">
+                    @if (item.Image == "https://img.pikbest.com/png-images/service-logo-design-template-vector-element_1756087.png!sw800")
+                    {
+                        <img class="card-img-top" src="@item.Image" alt="" width="150" height="285">
+
+                    }
+                    else
+                    {
+                        <img class="card-img-top" src="~/Uploads/@item.Image" alt="" width="150" height="285">
+                    }
+                    <div class="bg-secondary">
+                        
+                        <div class="bg-primary text-center p-4">
+                            <h3 class="m-0">@item.Category</h3>
+                        </div>
+                        <div class="d-flex flex-column align-items-center py-4">
+                            <p>@item.Name</p>
+                            <p>@item.Description</p>
+                            <p>@item.Price  Per  @item.Unit</p>
+                            <p>@item.Time</p>
+                            <a asp-action="Login" class="btn btn-primary py-2 px-4 my-2">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<!-- Pricing Plan End -->

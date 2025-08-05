@@ -1,0 +1,27 @@
+﻿@model OrderServiceEmployee
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Assign Employee";
+    var employee = ViewBag.Employee as List<User>;
+}
+
+<div class="register-container">
+    <div class="register-header">Create New Service</div>
+    <div class="row">
+        <div class="col-12">
+            <form class="register-form" asp-action="AssignEmployeeToServiceInOrder" method="post">
+                <input name="orderServiceId" value="@Model.Id" hidden />
+                <select class="form-select" name="employeeID">
+                    <option selected>Open this category list</option>
+                    @foreach (var item in employee)
+                    {
+                        <option value="@item.Id">@item.FirstName  @item.LastName</option>
+                    }
+
+
+                </select>
+                <button type="submit" class="register-button">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
